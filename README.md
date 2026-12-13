@@ -43,32 +43,34 @@ closing `</body>` tag to SB Forms.
 
 ## Deployment
 
-The site runs on a Vultr VPS behind Cloudflare. Apache serves the committed
-`dist/` directly — **the server never runs a build**, so whatever is committed
-under `dist/` is what visitors get.
+The site runs on a Vultr VPS behind Cloudflare. Apache serves `dist/` from a git
+checkout of the `deploy` branch; **the server never runs a build**.
 
-Deployment is a manual pull:
+`master` holds source only (`dist/` is git-ignored). On every push to `master`
+the `Deploy branch` workflow runs `npm ci && npm run build` and commits the
+result under `dist/` to the `deploy` branch. Pull requests run `Build verify`,
+which only checks that the site builds.
+
+Deployment is a manual pull of that branch:
 
 ```bash
 ssh cam_admin@cameronbrooks.net   # or root@
 cd /var/www/html/cameronbrooks.net
-sudo git pull --ff-only origin master
+sudo git pull --ff-only origin deploy
 ```
 
 No restart is needed; Apache reads the files on each request.
 
-Because `dist/` is committed rather than built on deploy, a source change is only
-live once the rebuilt `dist/` is committed too:
+The checkout must be on `deploy`, not `master`: pulling `master` deletes `dist/`
+and takes the site down. To move a checkout that still tracks `master`:
 
 ```bash
-npm ci
-npm run build
-git add dist/ && git commit
+sudo git fetch origin
+sudo git switch deploy
 ```
 
-The `Build verify` workflow enforces this — it rebuilds on every PR and fails if
-`dist/` does not match a clean build. That check exists because the site once ran
-20 months behind `master` without anyone noticing.
+`dist/` stays a subdirectory on `deploy` so Apache's DocumentRoot keeps `.git`
+outside the served tree.
 
 ### Server notes
 

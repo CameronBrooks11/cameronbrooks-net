@@ -1,0 +1,61 @@
+# Builds master and commits the result to the `deploy` branch, which the VPS
+# checks out and pulls. The built site stays under dist/ there so Apache's
+# DocumentRoot (<checkout>/dist) keeps .git outside the served tree.
+name: Deploy branch
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-branch
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Commit dist/ to the deploy branch
+        env:
+          SRC_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/deploy"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git fetch --depth=1 origin deploy; then
+            git worktree add --detach "$work" FETCH_HEAD
+          else
+            git worktree add --detach "$work" HEAD
+            git -C "$work" checkout --orphan deploy
+          fi
+
+          git -C "$work" rm -rq --ignore-unmatch .
+          cp -a dist "$work/"
+          git -C "$work" add -A
+
+          if git -C "$work" diff --cached --quiet; then
+            echo "Build output unchanged; deploy branch left as is."
+            exit 0
+          fi
+
+          git -C "$work" commit -q -m "deploy: build of ${SRC_SHA}"
+          git -C "$work" push origin HEAD:refs/heads/deploy
