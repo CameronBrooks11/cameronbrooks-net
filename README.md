@@ -51,10 +51,12 @@ checkout of the `deploy` branch; **the server never runs a build**.
 under `dist/` to the `deploy` branch. Pull requests run `Build verify`,
 which only checks that the site builds.
 
-Deployment is a manual pull of that branch:
+Deployment is a manual pull of that branch. Cloudflare proxies the domain and
+does not carry SSH, so connect to the server's own IP (`vultr-cli instance
+list` shows it):
 
 ```bash
-ssh cam_admin@cameronbrooks.net   # or root@
+ssh cam_admin@<server-ip>   # or root@
 cd /var/www/html/cameronbrooks.net
 sudo git pull --ff-only origin deploy
 ```
