@@ -48,7 +48,7 @@ jobs:
             git -C "$work" checkout --orphan deploy
           fi
 
-          git -C "$work" rm -rq --ignore-unmatch .
+          git -C "$work" rm -rqf --ignore-unmatch .
           cp -a dist "$work/"
           git -C "$work" add -A
 
