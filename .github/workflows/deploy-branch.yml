@@ -1,11 +1,11 @@
-# Builds master and commits the result to the `deploy` branch, which the VPS
+# Builds main and commits the result to the `deploy` branch, which the VPS
 # checks out and pulls. The built site stays under dist/ there so Apache's
 # DocumentRoot (<checkout>/dist) keeps .git outside the served tree.
 name: Deploy branch
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

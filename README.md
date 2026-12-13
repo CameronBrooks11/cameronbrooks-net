@@ -46,9 +46,9 @@ closing `</body>` tag to SB Forms.
 The site runs on a Vultr VPS behind Cloudflare. Apache serves `dist/` from a git
 checkout of the `deploy` branch; **the server never runs a build**.
 
-`master` holds source only (`dist/` is git-ignored). On every push to `master`
-the `Deploy branch` workflow runs `npm ci && npm run build` and commits the
-result under `dist/` to the `deploy` branch. Pull requests run `Build verify`,
+`main` holds source only (`dist/` is git-ignored). On every push to `main` the
+`Deploy branch` workflow runs `npm ci && npm run build` and commits the result
+under `dist/` to the `deploy` branch. Pull requests run `Build verify`,
 which only checks that the site builds.
 
 Deployment is a manual pull of that branch:
@@ -61,8 +61,8 @@ sudo git pull --ff-only origin deploy
 
 No restart is needed; Apache reads the files on each request.
 
-The checkout must be on `deploy`, not `master`: pulling `master` deletes `dist/`
-and takes the site down. To move a checkout that still tracks `master`:
+The checkout must be on `deploy`, not `main`: pulling `main` deletes `dist/`
+and takes the site down. To move a checkout that tracks another branch:
 
 ```bash
 sudo git fetch origin
