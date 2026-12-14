@@ -77,10 +77,29 @@ outside the served tree.
 ### Server notes
 
 - SSH is key-only; password authentication and root password login are disabled.
+- **sshd keeps the first value it reads for each keyword.** The main
+  `/etc/ssh/sshd_config` sets `PermitRootLogin prohibit-password` before its
+  `Include` of `sshd_config.d/`, so a drop-in cannot change that keyword: edit
+  the main file. Among drop-ins, file order decides: `00-hardening.conf` sets
+  `PasswordAuthentication no` and wins over cloud-init's
+  `50-cloud-init.conf`, which sets `yes`. Keep the hardening file sorted
+  first. After any change, check the effective values:
+  `sudo sshd -T | grep -i -E 'permitrootlogin|passwordauthentication'`.
+- fail2ban guards sshd (`/etc/fail2ban/jail.local`): `maxretry 4` within
+  `findtime 10m`, `bantime 1h`, doubling per repeat offence
+  (`bantime.increment`, `bantime.factor 2`) up to `bantime.maxtime 1w`.
+- Apache sends `ServerTokens Prod` and `ServerSignature Off`.
 - ufw allows 22 and 80 from anywhere, but **443 only from Cloudflare's published
-  ranges**, so the origin cannot be reached directly. Port 80 stays open because
-  certbot validates over HTTP-01 — do not close it without first moving renewal
-  to DNS-01.
-- Cloudflare's ranges change occasionally; refresh them from
-  <https://www.cloudflare.com/ips-v4> and `ips-v6` if the origin becomes
-  unreachable.
+  ranges**, so the origin cannot be reached directly. Cloudflare adds ranges
+  occasionally, and an edge outside the snapshot cannot reach the origin: the
+  site then fails for some visitors only, which looks like flakiness. Compare
+  against <https://www.cloudflare.com/ips-v4> and `ips-v6`, and add each new
+  range with
+  `sudo ufw allow from <range> to any port 443 proto tcp comment cloudflare`.
+- **Port 80 must stay open to the world.** certbot renews over HTTP-01
+  (`authenticator = apache`), so restricting 80 breaks renewal, and Let's
+  Encrypt no longer emails before expiry: the failure shows up to 90 days later
+  as a certificate warning. Closing 80 needs DNS-01 first
+  (`certbot-dns-cloudflare` and a scoped API token). certbot is a snap, so a
+  non-interactive SSH session needs the full path; after any firewall or vhost
+  change, run `sudo /snap/bin/certbot renew --dry-run`.
