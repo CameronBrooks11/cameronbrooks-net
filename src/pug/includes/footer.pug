@@ -1,7 +1,17 @@
+-
+    var profiles = [
+        { label: 'GitHub', icon: 'bi-github', href: 'https://github.com/CameronBrooks11' },
+        { label: 'LinkedIn', icon: 'bi-linkedin', href: 'https://www.linkedin.com/in/cameron-brooks-cb' },
+        { label: 'Google Scholar', icon: 'bi-journal-text', href: 'https://scholar.google.com/citations?user=tN1pSrkAAAAJ' },
+        { label: 'ORCID', icon: 'bi-person-badge', href: 'https://orcid.org/0000-0002-1275-3267' }
+    ]
 footer.bg-dark.py-4.mt-auto
     .container.px-5
         .row.align-items-center.justify-content-between.flex-column.flex-sm-row
             .col-auto
                 .small.m-0.text-white Copyright &copy; Cameron K. Brooks 2026  <!-- Copyright text -->
-            .col-auto
+            .col-auto.d-flex.align-items-center.gap-3
+                each p in profiles
+                    a.link-light.fs-5(href=p.href, target='_blank', rel='noopener', aria-label=p.label, title=p.label)
+                        i.bi(class=p.icon)
                 a.link-light.small(href='contact.html') Contact  <!-- Contact link -->
