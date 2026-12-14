@@ -5,10 +5,10 @@ html(lang='en')
 
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
-        meta(name='description', content='Peer-reviewed publications by Cameron K. Brooks on open-source hardware, parametric design, and distributed manufacturing.')
-        meta(name='author', content='Cameron K. Brooks')
+        - var page = { title: 'Publications', path: 'publications.html', description: 'Peer-reviewed publications by Cameron K. Brooks on open-source hardware, parametric design, and distributed manufacturing.' }
+        include includes/head-meta.pug
 
-        title Publications
+        title= page.title
 
         // Favicon
         link(rel='icon', type='image/x-icon', href='assets/favicon.ico')

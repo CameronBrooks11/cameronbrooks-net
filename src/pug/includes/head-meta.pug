@@ -1,0 +1,16 @@
+//- Expects `page` = { title, description, path }, set by the including page.
+- var siteUrl = 'https://cameronbrooks.net/'
+- var pageUrl = siteUrl + (page.path === 'index.html' ? '' : page.path)
+meta(name='description', content=page.description)
+meta(name='author', content='Cameron K. Brooks')
+link(rel='canonical', href=pageUrl)
+meta(property='og:type', content='website')
+meta(property='og:site_name', content='Cameron K. Brooks')
+meta(property='og:title', content=page.title)
+meta(property='og:description', content=page.description)
+meta(property='og:url', content=pageUrl)
+meta(property='og:image', content=siteUrl + 'assets/og-image.png')
+meta(property='og:image:width', content='1200')
+meta(property='og:image:height', content='630')
+meta(property='og:image:alt', content='Cameron K. Brooks: open, modular hardware and software systems')
+meta(name='twitter:card', content='summary_large_image')

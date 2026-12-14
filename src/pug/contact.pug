@@ -5,10 +5,10 @@ html(lang='en')
 
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
-        meta(name='description', content='Get in touch with Cameron K. Brooks.')
-        meta(name='author', content='Cameron K. Brooks')
+        - var page = { title: 'Contact Me', path: 'contact.html', description: 'Get in touch with Cameron K. Brooks.' }
+        include includes/head-meta.pug
 
-        title Contact Me
+        title= page.title
 
         // Favicon
         link(rel='icon', type='image/x-icon', href='assets/favicon.ico')

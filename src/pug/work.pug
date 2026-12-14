@@ -5,10 +5,10 @@ html(lang='en')
 
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
-        meta(name='description', content='Selected work by Cameron K. Brooks: parametric CAD tooling, hardware-engineering tools, open lab hardware, and rocketry and embedded control.')
-        meta(name='author', content='Cameron K. Brooks')
+        - var page = { title: 'Selected Work', path: 'work.html', description: 'Selected work by Cameron K. Brooks: parametric CAD tooling, hardware-engineering tools, open lab hardware, and rocketry and embedded control.' }
+        include includes/head-meta.pug
 
-        title Selected Work
+        title= page.title
 
         // Favicon
         link(rel='icon', type='image/x-icon', href='assets/favicon.ico')
