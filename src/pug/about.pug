@@ -5,10 +5,10 @@ html(lang='en')
 
         meta(charset='utf-8')
         meta(name='viewport', content='width=device-width, initial-scale=1, shrink-to-fit=no')
-        meta(name='description', content='About Cameron K. Brooks, graduate researcher in Electrical & Computer Engineering at Western University, and where to find me across academic, development, and social platforms.')
-        meta(name='author', content='Cameron K. Brooks')
+        - var page = { title: 'About Me', path: 'about.html', description: 'About Cameron K. Brooks, graduate researcher in Electrical & Computer Engineering at Western University, and where to find me across academic, development, and social platforms.' }
+        include includes/head-meta.pug
 
-        title About Me
+        title= page.title
 
         // Favicon
         link(rel='icon', type='image/x-icon', href='assets/favicon.ico')
