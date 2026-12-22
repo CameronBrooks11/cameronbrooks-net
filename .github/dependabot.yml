@@ -6,6 +6,11 @@ updates:
       interval: weekly
     commit-message:
       prefix: build
+    ignore:
+      # sass 2 removed the global red() that Bootstrap 5.3.9 (the latest 5.x)
+      # still calls, so the build fails. Drop this once Bootstrap 6 is out.
+      - dependency-name: sass
+        update-types: ["version-update:semver-major"]
     groups:
       npm:
         patterns: ["*"]
